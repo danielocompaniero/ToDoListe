@@ -35,3 +35,59 @@ Der jetzt folgende Befehl installiert wichtige Pakete für das Backend.
 
 
 
+
+## Testen:
+
+### Curl Tests:
+
+**POST**
+
+Man fügt ein Test Objekt rein, welches als default mit einem Falschen Wert gesetzt wurde. (Ist in der DB ersichtilch)
+
+```
+curl -X POST http://localhost:5000/api/tasks -H "Content-Type: application/json" -d "{\"title\": \"Hausaufgaben machen\"}"
+```
+
+**Get**
+
+Bekommt das Objekt zurück:
+
+```
+curl -X GET http://localhost:5000/api/tasks
+```
+
+**PUT**
+
+Verändert auf nciht erledigt auf erledigt:
+
+```
+curl -X PUT http://localhost:5000/api/tasks/1/
+```
+
+**DELETE**
+
+Entweder man löscht ein Objekt oder alle:
+
+```
+curl -X DELETE http://localhost:5000/api/tasks/1
+```
+
+```
+curl -X DELETE http://localhost:5000/api/tasks/
+```
+
+
+
+## TODO:
+
+- [ ] Frontend erstellen und mit backend verbinden
+
+- [ ] Dokumentation erweitern
+
+- [ ] Neue Tabellen hinzufügen (USER)
+
+- [ ] CI/CD + Testcases
+
+
+
+
