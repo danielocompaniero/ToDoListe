@@ -3,20 +3,44 @@ version : '3.8'
 services:
   # PostgreSQL Datenbank
   db:
-    image: postgres:15-alpine
+    image: postgres:15
+    container_name : postgrestodo
     environment:
       POSTGRES_USER: ${DBUSER}
       POSTGRES_PASSWORD: ${DBPW}
       POSTGRES_DB: ${DBNAME}
+    ports:
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - todo-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U todouser"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
 
-  
-    
+  adminer:
+    image: adminer:latest
+    container_name: adminertodo
+    restart: unless-stopped
+    ports:
+      - "80:8080"
+    depends_on:
+      - db
+    networks:
+      - todo-network
+
+  backend:
+    container_name: todobackend
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://${DBUSER}:${DBPW}@db:5432/${DBNAME}
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    networks:
+      - todo-network
+
+networks:
+  todo-network:
+    driver: bridge
+volumes:
+  postgres_data:
